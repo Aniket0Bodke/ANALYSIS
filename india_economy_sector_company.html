@@ -1,0 +1,334 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.app{padding:1.5rem 0;max-width:680px}
+.flag-header{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.flag{width:36px;height:24px;border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.flag-top{flex:1;background:#FF9933}
+.flag-mid{flex:1;background:#fff;display:flex;align-items:center;justify-content:center}
+.flag-bot{flex:1;background:#138808}
+.chakra{width:10px;height:10px;border-radius:50%;border:1.5px solid #000080}
+h1{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.sub{font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+
+.step-nav{display:flex;align-items:center;gap:0;margin-bottom:1.5rem}
+.step-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary)}
+.step-item.active{color:var(--color-text-primary);font-weight:500}
+.step-item.done{color:#27500A}
+.step-num{width:24px;height:24px;border-radius:50%;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:var(--color-background-primary)}
+.step-item.active .step-num{background:#378ADD;color:#fff;border-color:#378ADD}
+.step-item.done .step-num{background:#639922;color:#fff;border-color:#639922}
+.step-arrow{margin:0 10px;color:var(--color-text-secondary);font-size:14px}
+
+.run-btn{width:100%;height:44px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:15px;font-family:var(--font-sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:1.5rem}
+.run-btn:hover{background:var(--color-background-secondary)}
+.run-btn:disabled{opacity:0.4;cursor:not-allowed}
+
+.status{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#378ADD;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.phase{margin-bottom:2rem}
+.phase-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.phase-icon{width:32px;height:32px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:16px}
+.phase-icon.e{background:#E6F1FB;color:#0C447C}
+.phase-icon.s{background:#EAF3DE;color:#27500A}
+.phase-icon.c{background:#FAEEDA;color:#633806}
+.phase-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.phase-sub{font-size:13px;color:var(--color-text-secondary)}
+
+.macro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.mcard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.mlabel{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.mval{font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.mtrend{font-size:12px}
+.trend-up{color:#27500A}
+.trend-down{color:#791F1F}
+.trend-st{color:#633806}
+.outlook-box{padding:12px 16px;border-left:2px solid #B5D4F4;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+
+.sectors-list{display:flex;flex-direction:column;gap:10px}
+.scard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.scard:hover{border-color:var(--color-border-primary)}
+.scard.selected{border:1.5px solid #378ADD}
+.scard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.scard-name{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.scard-why{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.scard-meta{display:flex;gap:8px;align-items:center;margin-top:6px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500}
+.b-buy{background:#EAF3DE;color:#27500A}
+.b-strong{background:#E6F1FB;color:#0C447C}
+.b-neutral{background:#FAEEDA;color:#633806}
+.b-avoid{background:#FCEBEB;color:#791F1F}
+.top-pill{font-size:11px;background:#E6F1FB;color:#0C447C;padding:2px 8px;border-radius:999px}
+
+.co-list{display:flex;flex-direction:column;gap:10px}
+.cocard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;display:flex;gap:14px}
+.co-ticker{font-family:var(--font-mono);font-size:12px;font-weight:500;background:var(--color-background-secondary);color:var(--color-text-primary);padding:4px 10px;border-radius:var(--border-radius-md);white-space:nowrap;align-self:flex-start}
+.co-info{flex:1}
+.co-name{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.co-why{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.co-meta{font-size:12px;color:var(--color-text-secondary);margin-top:4px}
+
+.drill-btn{margin-top:10px;padding:6px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans);cursor:pointer}
+.drill-btn:hover{background:var(--color-background-secondary)}
+
+.error{padding:14px 16px;background:#FCEBEB;border-radius:var(--border-radius-md);color:#791F1F;font-size:14px}
+.disclaimer{font-size:12px;color:var(--color-text-secondary);border-top:0.5px solid var(--color-border-tertiary);padding-top:12px;margin-top:1.5rem;line-height:1.6}
+.hidden{display:none}
+</style>
+
+<div class="app">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">India top-down investment research: Economy to Sector to Company</h2>
+
+  <div class="flag-header">
+    <div class="flag">
+      <div class="flag-top"></div>
+      <div class="flag-mid"><div class="chakra"></div></div>
+      <div class="flag-bot"></div>
+    </div>
+    <h1>India — Top-Down Research</h1>
+  </div>
+  <p class="sub">Economy → Sector → Company</p>
+
+  <div class="step-nav">
+    <div class="step-item" id="sn1"><div class="step-num">E</div><span>Economy</span></div>
+    <div class="step-arrow">→</div>
+    <div class="step-item" id="sn2"><div class="step-num">S</div><span>Sector</span></div>
+    <div class="step-arrow">→</div>
+    <div class="step-item" id="sn3"><div class="step-num">C</div><span>Company</span></div>
+  </div>
+
+  <button class="run-btn" id="runBtn" onclick="startAnalysis()">
+    <i class="ti ti-player-play" aria-hidden="true"></i> Run full analysis
+  </button>
+
+  <div id="statusEl" class="status hidden">
+    <div class="dot"></div><span id="statusText">Analyzing India macro…</span>
+  </div>
+  <div id="errorEl" class="error hidden"></div>
+
+  <div id="phaseE" class="phase hidden">
+    <div class="phase-header">
+      <div class="phase-icon e"><i class="ti ti-building-bank" aria-hidden="true"></i></div>
+      <div><div class="phase-title">Economy</div><div class="phase-sub">India macroeconomic snapshot</div></div>
+    </div>
+    <div class="macro-grid" id="macroGrid"></div>
+    <div class="outlook-box" id="outlookBox"></div>
+  </div>
+
+  <div id="phaseS" class="phase hidden">
+    <div class="phase-header">
+      <div class="phase-icon s"><i class="ti ti-chart-pie" aria-hidden="true"></i></div>
+      <div><div class="phase-title">Sector</div><div class="phase-sub">Best sectors given current macro — click to drill down</div></div>
+    </div>
+    <div class="sectors-list" id="sectorsList"></div>
+  </div>
+
+  <div id="phaseC" class="phase hidden">
+    <div class="phase-header">
+      <div class="phase-icon c"><i class="ti ti-building" aria-hidden="true"></i></div>
+      <div><div class="phase-title">Company</div><div class="phase-sub" id="companySubtitle">Top companies</div></div>
+    </div>
+    <div class="co-list" id="companyList"></div>
+    <div class="disclaimer">
+      <i class="ti ti-info-circle" style="font-size:14px;vertical-align:-2px" aria-hidden="true"></i>
+      AI-generated analysis for informational purposes only. Not financial advice. Always conduct your own due diligence before investing.
+    </div>
+  </div>
+</div>
+
+<script>
+let analysisData = null;
+let selectedSector = null;
+
+function setStep(n) {
+  ['sn1','sn2','sn3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.className = 'step-item' + (i+1 < n ? ' done' : i+1 === n ? ' active' : '');
+  });
+}
+
+function show(id){ document.getElementById(id).classList.remove('hidden') }
+function hide(id){ document.getElementById(id).classList.add('hidden') }
+
+async function startAnalysis() {
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true;
+  show('statusEl');
+  hide('errorEl');
+  hide('phaseE'); hide('phaseS'); hide('phaseC');
+  setStep(1);
+
+  const prompt = `You are a senior equity research analyst covering India. Perform a top-down analysis for India right now.
+
+Return ONLY valid JSON, no markdown, no preamble:
+{
+  "macro": {
+    "gdp_growth": "e.g. 6.8%",
+    "gdp_trend": "up|down|stable",
+    "inflation": "e.g. 4.2%",
+    "inflation_trend": "up|down|stable",
+    "repo_rate": "e.g. 6.5%",
+    "rate_trend": "up|down|stable",
+    "inr_trend": "strengthening|weakening|stable",
+    "current_account": "e.g. -1.2% of GDP",
+    "fii_flow": "inflow|outflow|neutral",
+    "outlook": "2-3 sentences on India macro for equity investors right now"
+  },
+  "sectors": [
+    { "name": "Sector", "rating": "Strong Buy|Buy|Neutral|Avoid", "top": true, "macro_driver": "key macro tailwind in 5-7 words", "reason": "2 sentence rationale tied to current India macro" },
+    { "name": "...", "rating": "...", "top": false, "macro_driver": "...", "reason": "..." },
+    { "name": "...", "rating": "...", "top": false, "macro_driver": "...", "reason": "..." },
+    { "name": "...", "rating": "...", "top": false, "macro_driver": "...", "reason": "..." },
+    { "name": "...", "rating": "...", "top": false, "macro_driver": "...", "reason": "..." }
+  ],
+  "companies": {
+    "SECTOR_NAME_1": [
+      { "ticker": "NSE:TICKER", "name": "Company Name", "mcap": "e.g. ₹2.1L Cr", "reason": "2-sentence investment thesis tied to macro + sector tailwinds" },
+      { "ticker": "NSE:TICKER", "name": "...", "mcap": "...", "reason": "..." },
+      { "ticker": "NSE:TICKER", "name": "...", "mcap": "...", "reason": "..." }
+    ],
+    "SECTOR_NAME_2": [ ... 3 companies ... ],
+    "SECTOR_NAME_3": [ ... 3 companies ... ],
+    "SECTOR_NAME_4": [ ... 3 companies ... ],
+    "SECTOR_NAME_5": [ ... 3 companies ... ]
+  }
+}
+
+Use real Indian listed companies on NSE/BSE. The keys in "companies" must exactly match the sector names in "sectors".`;
+
+  try {
+    document.getElementById('statusText').textContent = 'Fetching India macro data…';
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': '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',
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-calls': 'true'
+},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    document.getElementById('statusText').textContent = 'Processing sectors…';
+
+    const text = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    const match = text.replace(/```json|```/g,'').trim().match(/\{[\s\S]*\}/);
+    if (!match) throw new Error('Could not parse response');
+    analysisData = JSON.parse(match[0]);
+
+    hide('statusEl');
+    renderEconomy(analysisData.macro);
+    setStep(2);
+  } catch(e) {
+    hide('statusEl');
+    show('errorEl');
+    document.getElementById('errorEl').textContent = 'Error: ' + e.message;
+    btn.disabled = false;
+  }
+}
+
+function trendIcon(t) {
+  if(t==='up'||t==='strengthening'||t==='inflow') return '<span class="trend-up">↑</span>';
+  if(t==='down'||t==='weakening'||t==='outflow') return '<span class="trend-down">↓</span>';
+  return '<span class="trend-st">→</span>';
+}
+
+function renderEconomy(m) {
+  const metrics = [
+    { label: 'GDP growth', val: m.gdp_growth, trend: m.gdp_trend },
+    { label: 'Inflation (CPI)', val: m.inflation, trend: m.inflation_trend },
+    { label: 'Repo rate', val: m.repo_rate, trend: m.rate_trend },
+    { label: 'INR trend', val: '', trend: m.inr_trend, direct: true, trendLabel: { strengthening:'Strengthening', weakening:'Weakening', stable:'Stable', neutral:'Stable' } },
+    { label: 'Current account', val: m.current_account, trend: null },
+    { label: 'FII flows', val: '', trend: m.fii_flow, direct: true, trendLabel: { inflow:'Net inflow', outflow:'Net outflow', neutral:'Neutral' } }
+  ];
+  document.getElementById('macroGrid').innerHTML = metrics.map(m2 => `
+    <div class="mcard">
+      <div class="mlabel">${m2.label}</div>
+      <div class="mval">${m2.direct ? (m2.trendLabel[m2.trend]||m2.trend) : m2.val}</div>
+      ${m2.trend && !m2.direct ? `<div class="mtrend">${trendIcon(m2.trend)} ${m2.trend.charAt(0).toUpperCase()+m2.trend.slice(1)}</div>` : ''}
+    </div>
+  `).join('');
+  document.getElementById('outlookBox').textContent = m.outlook;
+  show('phaseE');
+
+  setTimeout(() => {
+    renderSectors(analysisData.sectors);
+  }, 400);
+}
+
+function badgeClass(r) {
+  if(r==='Strong Buy') return 'b-strong';
+  if(r==='Buy') return 'b-buy';
+  if(r==='Neutral') return 'b-neutral';
+  return 'b-avoid';
+}
+
+function renderSectors(sectors) {
+  document.getElementById('sectorsList').innerHTML = sectors.map(s => `
+    <div class="scard ${s.top?'selected':''}" onclick="selectSector('${s.name.replace(/'/g,"\\'")}')">
+      <div class="scard-top">
+        <div class="scard-name">${s.name}</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${s.top ? '<span class="top-pill">⭐ Top pick</span>' : ''}
+          <span class="badge ${badgeClass(s.rating)}">${s.rating}</span>
+        </div>
+      </div>
+      <div class="scard-meta" style="margin-bottom:6px">
+        <i class="ti ti-bolt" style="font-size:13px;color:var(--color-text-secondary)" aria-hidden="true"></i>
+        <span style="font-size:12px;color:var(--color-text-secondary)">${s.macro_driver}</span>
+      </div>
+      <div class="scard-why">${s.reason}</div>
+      <button class="drill-btn" onclick="event.stopPropagation();selectSector('${s.name.replace(/'/g,"\\'")}')">
+        View companies →
+      </button>
+    </div>
+  `).join('');
+  show('phaseS');
+  setStep(2);
+
+  const topSector = sectors.find(s=>s.top);
+  if(topSector) selectSector(topSector.name);
+}
+
+function selectSector(name) {
+  selectedSector = name;
+  document.querySelectorAll('.scard').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.scard').forEach(el => {
+    if(el.querySelector('.scard-name').textContent === name) el.classList.add('selected');
+  });
+  renderCompanies(name);
+}
+
+function renderCompanies(sectorName) {
+  const companies = analysisData.companies[sectorName] || [];
+  document.getElementById('companySubtitle').textContent = `Top picks in ${sectorName}`;
+  document.getElementById('companyList').innerHTML = companies.map((c,i) => `
+    <div class="cocard">
+      <div>
+        <div class="co-ticker">${c.ticker}</div>
+      </div>
+      <div class="co-info">
+        <div class="co-name">${c.name}</div>
+        <div class="co-why">${c.reason}</div>
+        <div class="co-meta">
+          <i class="ti ti-chart-bar" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i>
+          Mcap: ${c.mcap} · NSE/BSE
+        </div>
+      </div>
+    </div>
+  `).join('');
+  show('phaseC');
+  setStep(3);
+  document.getElementById('runBtn').disabled = false;
+  document.getElementById('runBtn').innerHTML = '<i class="ti ti-refresh" aria-hidden="true"></i> Refresh analysis';
+}
+</script>
